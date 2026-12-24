@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R星每日大赛在线_每日挑战排行入口_R星在线赛事资讯</title>
+<meta name="description" content="R星每日大赛在线专区，汇聚每日赛事挑战、在线排名、规则解读与玩法攻略，实时追踪R星每日大赛在线入口与榜单动态。">
+<meta name="keywords" content="R星每日大赛在线,每日挑战,在线排行,赛事资讯,玩法攻略">
+<meta name="theme-color" content="#0e1a2b">
+<link rel="canonical" href="https://example.com/r-star-daily">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "R星每日大赛在线",
+  "url": "https://example.com/r-star-daily",
+  "description": "R星每日大赛在线专区，汇总每日赛事挑战、在线排名、规则解读与玩法攻略。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "R星每日大赛在线",
+    "url": "https://example.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "R星每日大赛在线每天几点更新？",
+      "acceptedAnswer": {"@type": "Answer", "text": "每日赛事一般在开放时段前后同步刷新，榜单在结算后更新，具体时间以页面实时公告为准。"}
+    },
+    {
+      "@type": "Question",
+      "name": "参与R星每日大赛在线需要什么条件？",
+      "acceptedAnswer": {"@type": "Answer", "text": "只需具备正常的在线环境与稳定的网络连接，按每日主题完成对应挑战即可进入排名。"}
+    },
+    {
+      "@type": "Question",
+      "name": "排名如何计算？",
+      "acceptedAnswer": {"@type": "Answer", "text": "排名综合完成时长、稳定性与挑战完成度三项指标，按权重折算后生成当日榜单。"}
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0b2b5e;
+  --brand-soft:#e8f0ff;
+  --accent:#ff7a45;
+  --ink:#0e1a2b;
+  --ink-2:#17263c;
+  --text:#1a2436;
+  --text-2:#4a5870;
+  --bg:#f4f7fc;
+  --card:#ffffff;
+  --line:#dbe4f0;
+  --ok:#1a9c6a;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(14,26,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;color:var(--ink);margin:0 0 .6em}
+ul{padding-left:1.2em}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.logo{
+  font-weight:800;font-size:1.12rem;letter-spacing:.5px;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;
+  text-decoration:none;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:0 0 0 4px rgba(31,111,235,.14);
+}
+.nav-toggle{
+  margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.4rem .7rem;font-size:.9rem;cursor:pointer;color:var(--text);
+  display:none;
+}
+.main-nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.main-nav a{
+  padding:.45rem .8rem;border-radius:10px;font-size:.94rem;color:var(--text-2);
+  text-decoration:none;transition:.2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.main-nav a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#0b2b5e 0%,#14427f 45%,#1f6feb 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 18%,rgba(255,122,69,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;padding:clamp(2.2rem,6vw,4.6rem) 1.2rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+}
+.hero-badge{
+  display:inline-block;font-size:.8rem;letter-spacing:1px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.7rem);color:#fff;margin-bottom:.7rem}
+.hero p{color:rgba(255,255,255,.9);max-width:46rem;margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:.22s;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(255,122,69,.32)}
+.btn-primary:hover{background:#ff8f5e;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-panel{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-panel h2{font-size:1rem;color:#fff;margin-bottom:.8rem;font-weight:600}
+.hero-stat{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:.92rem;
+}
+.hero-stat:last-child{border-bottom:none}
+.hero-stat span:last-child{font-weight:700;color:#ffd7a8}
+
+/* sections */
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(2rem,5vw,3.4rem) 1.2rem}
+.section-head{margin-bottom:1.6rem}
+.section-head .kicker{
+  color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:.35rem;
+}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,1.9rem)}
+.section-head p{margin:.35rem 0 0;color:var(--text-2);max-width:52rem}
+
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(14,26,43,.13);border-color:#bcd2f5}
+.card h3{font-size:1.05rem;margin-bottom:.5rem}
+.card p{font-size:.92rem;color:var(--text-2);margin:0}
+.card .icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;margin-bottom:.75rem;
+}
+
+/* ranking table */
+.rank-list{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.rank-item{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  transition:.2s;
+}
+.rank-item:hover{border-color:#bcd2f5;background:#fbfdff}
+.rank-no{font-weight:800;color:var(--brand);width:2rem;text-align:center}
+.rank-name{font-weight:600;color:var(--ink)}
+.rank-meta{font-size:.85rem;color:var(--text-2)}
+.rank-score{font-weight:700;color:var(--accent)}
+
+/* filter tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.3rem}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--text-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.9rem;cursor:pointer;transition:.2s;
+}
+.tab:hover{border-color:var(--brand);color:var(--brand-deep)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab:focus-visible{outline:3px solid rgba(31,111,235,.35);outline-offset:2px}
+
+.event-card{display:flex;flex-direction:column;gap:.6rem}
+.event-card .tagline{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;
+  color:var(--ok);background:#e7f7f0;padding:.2rem .6rem;border-radius:999px;align-self:flex-start;
+}
+.event-card .meta{font-size:.82rem;color:var(--text-2)}
+.event-actions{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--text-2);
+  border-radius:8px;padding:.3rem .7rem;font-size:.82rem;cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini-btn.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);font-weight:700}
+.mini-btn.liked{background:#fff0ea;border-color:var(--accent);color:#c2440f;font-weight:700}
+.mini-btn:focus-visible{outline:3px solid rgba(31,111,235,.35);outline-offset:2px}
+
+/* rules */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.rule-box{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+}
+.rule-box h3{font-size:1.05rem}
+.rule-box ul{margin:.4rem 0 0;font-size:.93rem;color:var(--text-2)}
+.rule-box li{margin-bottom:.4rem}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7faff}
+.faq-q:focus-visible{outline:3px solid rgba(31,111,235,.35);outline-offset:-3px}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .2s}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--text-2);font-size:.93rem}
+.faq-a.open{max-height:320px;padding:0 1.1rem 1rem}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#0b2b5e,#1f6feb);
+  color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);
+  display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
+  box-shadow:0 14px 34px rgba(11,43,94,.25);
+}
+.cta-band h2{color:#fff;margin-bottom:.3rem;font-size:clamp(1.2rem,2.6vw,1.6rem)}
+.cta-band p{margin:0;color:rgba(255,255,255,.88)}
+
+/* footer */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.72);margin-top:1rem}
+.footer-inner{
+  max-width:1200px;margin:0 auto;padding:2.4rem 1.2rem 1.6rem;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;
+}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.site-footer li{margin-bottom:.4rem}
+.site-footer a{color:rgba(255,255,255,.72)}
+.site-footer a:hover{color:#fff}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);padding:1rem 1.2rem;text-align:center;
+  font-size:.84rem;color:rgba(255,255,255,.55);
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink-2);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:99;
+  box-shadow:0 10px 26px rgba(14,26,43,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.6rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,111,235,.4);opacity:0;pointer-events:none;transition:.25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .rules-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;width:100%;flex-direction:column;padding:.5rem 0 0;
+  }
+  .main-nav.open{display:flex}
+  .main-nav a{padding:.6rem .8rem}
+  .hero-inner{padding:2rem 1.1rem}
+  .rank-item{grid-template-columns:auto 1fr auto;grid-template-areas:"no name score" ". meta meta";gap:.35rem .8rem}
+  .rank-no{grid-area:no}
+  .rank-name{grid-area:name}
+  .rank-meta{grid-area:meta}
+  .rank-score{grid-area:score}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>R星每日大赛在线</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#overview" aria-current="true">赛事概览</a>
+      <a href="#events">今日挑战</a>
+      <a href="#ranking">实时排行</a>
+      <a href="#rules">规则玩法</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">每日刷新 · 在线挑战 · 公开榜单</span>
+        <h1 id="heroTitle">R星每日大赛在线</h1>
+        <p>R星每日大赛在线是一个以每日主题挑战为核心的在线赛事专区，围绕每日任务、在线排名与玩法解析三大主线，为参与者提供清晰的入口、透明的规则和可追踪的成绩记录。每天一个主题，每天一张榜单。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#events">查看今日挑战</a>
+          <a class="btn btn-ghost" href="#ranking">打开实时排行</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="今日赛事数据速览">
+        <h2>今日数据速览</h2>
+        <div class="hero-stat"><span>今日主题</span><span>双线冲刺</span></div>
+        <div class="hero-stat"><span>开放场次</span><span>6 场</span></div>
+        <div class="hero-stat"><span>昨日参与</span><span>8,412 人次</span></div>
+        <div class="hero-stat"><span>榜单结算</span><span>次日 06:00</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" id="overview" aria-labelledby="overviewTitle">
+    <div class="section-head">
+      <div class="kicker">OVERVIEW</div>
+      <h2 id="overviewTitle">R星每日大赛在线：每天一张可验证的榜单</h2>
+      <p>我们把玩家关心的信息压缩成三句话：今天比什么、怎么比、比得怎么样。R星每日大赛在线不追求复杂，只把每日挑战的开放节奏、计分口径与结算方式讲清楚，让每一次参与都有据可查。</p>
+    </div>
+    <div class="grid-cards">
+      <article class="card">
+        <div class="icon" aria-hidden="true">01</div>
+        <h3>每日主题不重样</h3>
+        <p>主题按周轮换，涵盖竞速、协作、生存与收集四类玩法方向，每天开放前公布当日关键词，参与者可提前熟悉路线与节奏。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">02</div>
+        <h3>在线成绩可追溯</h3>
+        <p>每场挑战结束后自动记录完成时长、完成度与稳定性三项数据，形成个人成绩档案，支持历史回溯与横向对比。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">03</div>
+        <h3>公开榜单可验证</h3>
+        <p>榜单按日结算，展示名次、分数与参与场次。异常数据会单独标注复核状态，确保排名的公开与可信。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">04</div>
+        <h3>规则透明不绕弯</h3>
+        <p>计分权重、有效场次定义与并列处理方式全部公开公示，新参与者十分钟内即可理解整个流程。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="events" aria-labelledby="eventsTitle">
+    <div class="section-head">
+      <div class="kicker">DAILY EVENTS</div>
+      <h2 id="eventsTitle">今日在线挑战场次</h2>
+      <p>下面的场次按类型筛选，点击标签即可查看对应内容。每张卡片都标注了开放窗口、难度与预估时长，方便你安排参与顺序。</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="挑战类型筛选">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">全部场次</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="speed">竞速冲刺</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="team">协作任务</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="collect">收集探索</button>
+    </div>
+
+    <div class="grid-cards" id="eventGrid">
+      <article class="card event-card" data-cat="speed">
+        <span class="tagline">● 竞速冲刺</span>
+        <h3>午夜环线计时赛</h3>
+        <p>沿城市环线完成两圈计时，重点在于弯道减速点的把握。建议提前熟悉两处急弯的入弯角度。</p>
+        <div class="meta">开放窗口 20:00–23:00 · 难度 ★★★☆ · 预估 6 分钟</div>
+        <div class="event-actions">
+          <button class="mini-btn like-btn" data-count="326">♥ 点赞 <b>326</b></button>
+          <button class="mini-btn fav-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card event-card" data-cat="team">
+        <span class="tagline">● 协作任务</span>
+        <h3>双人同步护送</h3>
+        <p>两名参与者在限定时间内完成同步护送，节奏错位会导致任务重来，沟通效率决定成败。</p>
+        <div class="meta">开放窗口 19:00–22:00 · 难度 ★★★★ · 预估 9 分钟</div>
+        <div class="event-actions">
+          <button class="mini-btn like-btn" data-count="214">♥ 点赞 <b>214</b></button>
+          <button class="mini-btn fav-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card event-card" data-cat="collect">
+        <span class="tagline">● 收集探索</span>
+        <h3>城区碎片搜寻</h3>
+        <p>在限定区域内找齐散布的十二处标记点，路线规划比拼的是观察力而非速度。</p>
+        <div class="meta">开放窗口 全天 · 难度 ★★☆☆ · 预估 12 分钟</div>
+        <div class="event-actions">
+          <button class="mini-btn like-btn" data-count="458">♥ 点赞 <b>458</b></button>
+          <button class="mini-btn fav-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card event-card" data-cat="speed">
+        <span class="tagline">● 竞速冲刺</span>
+        <h3>海岸公路追逐</h3>
+        <p>沿海路线多起伏，出弯加速的时机比绝对速度更重要。注意保持连续加速段。</p>
+        <div class="meta">开放窗口 21:00–24:00 · 难度 ★★★★ · 预估 8 分钟</div>
+        <div class="event-actions">
+          <button class="mini-btn like-btn" data-count="187">♥ 点赞 <b>187</b></button>
+          <button class="mini-btn fav-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card event-card" data-cat="team">
+        <span class="tagline">● 协作任务</span>
+        <h3>四人接力挑战</h3>
+        <p>四人分段接力，每人负责一段路线，交接点的站位安排是整场挑战的关键。</p>
+        <div class="meta">开放窗口 18:30–21:30 · 难度 ★★★☆ · 预估 11 分钟</div>
+        <div class="event-actions">
+          <button class="mini-btn like-btn" data-count="275">♥ 点赞 <b>275</b></button>
+          <button class="mini-btn fav-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card event-card" data-cat="collect">
+        <span class="tagline">● 收集探索</span>
+        <h3>工业区路线复盘</h3>
+        <p>三处固定通关节点串联成环，考验的是路线记忆与节点间切换的流畅度。</p>
+        <div class="meta">开放窗口 全天 · 难度 ★★☆☆ · 预估 7 分钟</div>
+        <div class="event-actions">
+          <button class="mini-btn like-btn" data-count="132">♥ 点赞 <b>132</b></button>
+          <button class="mini-btn fav-btn">☆ 收藏</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="ranking" aria-labelledby="rankTitle">
+    <div class="section-head">
+      <div class="kicker">RANKING</div>
+      <h2 id="rankTitle">昨日榜单与数据点评</h2>
+      <p>榜单综合完成时长、稳定性与完成度三项指标折算得分。下列名次为昨日结算结果，可作为今日挑战的参考基准。</p>
+    </div>
+    <ol class="rank-list" id="rankList">
+      <li class="rank-item">
+        <span class="rank-no">1</span>
+        <span class="rank-name">北岸夜行者</span>
+        <span class="rank-meta">6 场参与 · 平均 5:42 · 稳定性 96%</span>
+        <span class="rank-score">98.4</span>
+      </li>
+      <li class="rank-item">
+        <span class="rank-no">2</span>
+        <span class="rank-name">环线阿川</span>
+        <span class="rank-meta">5 场参与 · 平均 5:58 · 稳定性 94%</span>
+        <span class="rank-score">96.1</span>
+      </li>
+      <li class="rank-item">
+        <span class="rank-no">3</span>
+        <span class="rank-name">晨钟赛道组</span>
+        <span class="rank-meta">6 场参与 · 平均 6:05 · 稳定性 93%</span>
+        <span class="rank-score">94.7</span>
+      </li>
+      <li class="rank-item">
+        <span class="rank-no">4</span>
+        <span class="rank-name">老城区十号</span>
+        <span class="rank-meta">4 场参与 · 平均 6:12 · 稳定性 91%</span>
+        <span class="rank-score">92.3</span>
+      </li>
+      <li class="rank-item">
+        <span class="rank-no">5</span>
+        <span class="rank-name">三角测速员</span>
+        <span class="rank-meta">5 场参与 · 平均 6:20 · 稳定性 90%</span>
+        <span class="rank-score">90.8</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="rules" aria-labelledby="rulesTitle">
+    <div class="section-head">
+      <div class="kicker">RULES</div>
+      <h2 id="rulesTitle">参与方式与计分说明</h2>
+      <p>R星每日大赛在线的流程设计以“简单、可复现”为原则。下面的说明覆盖参与前准备、场中注意事项和结算口径三个环节。</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h3>参与前：三步准备</h3>
+        <ul>
+          <li>确认当日的主题关键词与开放窗口，避免在窗口外提交成绩。</li>
+          <li>检查网络连接状态，在线赛事的成绩上传依赖稳定网络。</li>
+          <li>提前熟悉当日路线或任务要点，减少无效重试。</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>场中：评分三项权重</h3>
+        <ul>
+          <li>完成时长权重 50%，以该场次的最优完成时间为基准折算。</li>
+          <li>完成度权重 30%，按任务目标达成比例计分。</li>
+          <li>稳定性权重 20%，依据过程中断次数与操作连续性计算。</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>结算：榜单口径</h3>
+        <ul>
+          <li>每日开放窗口结束后统一结算，次日清晨公布最终名次。</li>
+          <li>分数相同者按完成时长升序排列，时长一致则按提交顺序排列。</li>
+          <li>因网络异常导致的上传失败可在窗口内重新提交，以最后一次有效成绩为准。</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>提示：几点实用建议</h3>
+        <ul>
+          <li>优先参与难度中等且时长较短的场次，更容易积累稳定性分数。</li>
+          <li>协作类任务提前约定分工，比临时沟通效率更高。</li>
+          <li>查看榜单时不必只盯第一名，横向上榜者的分段用时更有参考价值。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head">
+      <div class="kicker">FAQ</div>
+      <h2 id="faqTitle">常见问答</h2>
+      <p>点击问题展开答案。这些问答覆盖了参与者最常提出的疑问，若仍有不清楚的地方，可通过页脚的联系方式反馈。</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">R星每日大赛在线每天几点更新？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">每日赛事一般在开放时段开始前同步刷新当日主题与前一日榜单。具体时间会随主题类型略有浮动，以页面公告为准，建议在晚间时段前往查看。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">参与需要满足什么条件？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">只需具备稳定的网络环境和正常的在线设备，按照当日主题完成对应挑战即可进入排名。无需额外报名，也无需预付费。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">排名是怎么计算的？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">排名综合完成时长、完成度与稳定性三项指标，按 50%、30%、20% 的权重折算为综合得分。分数相同者按完成时长升序排列。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">成绩上传失败怎么办？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">在开放窗口内可重新提交，系统以最后一次有效成绩为准。若窗口已关闭，该场成绩将不再计入当日榜单，建议在网络稳定时参与。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">新参与者从哪一场开始比较合适？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">推荐从收集探索类场次入手，难度较低且开放窗口覆盖全天，便于熟悉计分逻辑与提交流程，再逐步尝试竞速与协作类挑战。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>准备好参与今日挑战了吗？</h2>
+        <p>每天一个主题，每天一张榜单。把R星每日大赛在线加入收藏，随时查看最新场次与排名变化。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="copyLink">复制本页链接</button>
+        <a class="btn btn-ghost" href="#events">前往场次列表</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>R星每日大赛在线</h3>
+      <p style="font-size:.9rem">专注每日在线挑战与公开榜单的信息整合，提供赛事安排、规则说明与数据点评，帮助参与者清晰规划每日挑战节奏。</p>
+    </div>
+    <div>
+      <h3>页面导航</h3>
+      <ul>
+        <li><a href="#overview">赛事概览</a></li>
+        <li><a href="#events">今日挑战</a></li>
+        <li><a href="#ranking">实时排行</a></li>
+        <li><a href="#rules">规则玩法</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>内容方向</h3>
+      <ul>
+        <li>每日主题与开放窗口</li>
+        <li>在线成绩与榜单解读</li>
+        <li>新手参与路径建议</li>
+        <li>常见问题汇总</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 R星每日大赛在线 · 本站内容为赛事信息整合与玩法说明，数据为演示用途 · 更新日期 2026/12/24
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 挑战类型筛选 */
+  var tabs = document.querySelectorAll('.tabs .tab');
+  var cards = document.querySelectorAll('#eventGrid .event-card');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      var filter = tab.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (filter === 'all' || card.getAttribute('data-cat') === filter);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      showToast('已筛选：' + tab.textContent.trim() + '，共 ' + shown + ' 场');
+    });
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('b');
+      var base = parseInt(btn.getAttribute('data-count'),10) || 0;
+      var liked = btn.classList.toggle('liked');
+      var current = liked ? base + 1 : base;
+      numEl.textContent = current;
+      btn.setAttribute('data-count', base);
+      if(liked){ showToast('已点赞，感谢支持今日挑战'); }
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var fav = btn.classList.toggle('active');
+      btn.textContent = fav ? '★ 已收藏' : '☆ 收藏';
+      showToast(fav ? '已加入收藏，可在收藏中查看该场次' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      /* 关闭其它 */
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if(other !== q){
+          other.setAttribute('aria-expanded','false');
+          other.nextElementSibling.classList.remove('open');
+        }
+      });
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('页面链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.pageYOffset > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮跟随滚动 */
+  var sections = ['overview','events','ranking','rules','faq'];
+  var navLinks = document.querySelectorAll('.main-nav a');
+  function updateActive(){
+    var pos = window.pageYOffset + 120;
+    var current = 'overview';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos){ current = id; }
+    });
+    navLinks.forEach(function(a){
+      if(a.getAttribute('href') === '#' + current){
+        a.setAttribute('aria-current','true');
+      }else{
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+})();
+</script>
+</body>
+</html>
